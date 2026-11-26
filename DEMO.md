@@ -1,5 +1,7 @@
 # CartPilot demo guide
 
+The hosted demo was verified on 18 October 2026 and may sleep after inactivity. The [verification record](VALIDATION.md) describes the execution result, approval recovery, and evidence export if the demo is unavailable.
+
 1. Open https://01m55q139gyy1y1x3m45qvt620-4173.app.sb.createos.sh. Explain: "Our agent can choose a basket; it cannot choose its own spending permission."
 2. Use Movie night, four people, $35, no peanuts. Choose AI-generated optimizer (fast). Explain that this reuses source previously written by a real coding agent; choose fresh generation only when you have several minutes.
 3. Show the execution journal: code transfer, actual Python stdout, exit 0, three merchant candidates and independent validation. If enabled, show the CreateOS browser observation screenshots in Proof & receipts.
@@ -8,9 +10,9 @@
 6. Approve the fresh exact basket and complete simulated checkout. Show the single receipt and download the evidence report. No real order or payment occurs.
 7. Explain CreateOS: isolated generated-code execution, restricted egress, persistent optimizer memory, file artifacts, browser observation, and idle auto-pause and on-demand resume. The app itself is hosted on CreateOS.
 
-## Honest Stripe explanation
+## Stripe integration status
 
-Stripe Projects provisions provider access. The spend approval policies demonstrate the agentic-commerce boundary. Real Link Agent Wallet + Stripe MPP test settlement is optional, separately configured, and currently unverified because the operator cannot use Link. Never present the simulator as a verified Stripe/Link payment.
+Stripe Projects provisions CreateOS provider access. The public checkout uses the wallet policy simulator. The separately configured Link Agent Wallet and Stripe MPP integration still needs an end-to-end test settlement.
 
 ## Before presenting
 

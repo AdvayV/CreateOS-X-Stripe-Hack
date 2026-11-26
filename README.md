@@ -1,16 +1,14 @@
 # CartPilot
 
-### Your errands. Your rules.
+An agentic shopping assistant that runs a Python basket planner in CreateOS, verifies the result independently, and asks for approval before simulated checkout. Built for the **CreateOS × Stripe Projects hackathon**.
 
-An agentic shopping assistant that **runs code to plan a basket, verifies the result, and asks before it spends**. Built for the **CreateOS × Stripe Projects hackathon**.
-
-**[Open the live demo](https://01m55q139gyy1y1x3m45qvt620-4173.app.sb.createos.sh)** · **[View the Stripe Projects stack](https://projects.dev/s#v1:createos~project)** · **[Demo guide](DEMO.md)** · **[Verification evidence](VALIDATION.md)**
+**[Open the hosted demo](https://01m55q139gyy1y1x3m45qvt620-4173.app.sb.createos.sh)** · **[View the Stripe Projects stack](https://projects.dev/s#v1:createos~project)** · **[Demo guide](DEMO.md)** · **[Verification evidence](VALIDATION.md)**
 
 > **Try it:** “Movie night for four. Snacks, drinks and something sweet. Peanut-free, under $35.”
 >
 > CartPilot compares three merchants, includes fees and tax, checks the basket, and requests approval. Change a price or sell out an item to watch the old approval become invalid and the agent recover.
 
-The live demo runs inside a **real CreateOS sandbox**, exposed through public HTTPS ingress. It can sleep after inactivity; the operator can run `npm run resume:demo` to wake the existing workspace.
+The hosted CreateOS demo was verified on **18 October 2026** and may sleep after inactivity. If it is unavailable, follow the [walkthrough](DEMO.md) and view the [recorded verification results](VALIDATION.md). The workspace operator can run `npm run resume:demo` to wake it.
 
 ## Why CartPilot?
 
@@ -71,9 +69,9 @@ The default generator uses the **official OpenCode CLI with the free Big Pickle 
 
 Cached execution is labeled as cached execution. It is not presented as a new AI generation. The verified generation reported $0 provider cost; provider availability can change, and no paid fallback is automatic.
 
-## CreateOS and Stripe: integration status
+## CreateOS and Stripe integration status
 
-| Integration | What it does | Current status |
+| Integration | What it does | Status on 18 October 2026 |
 | --- | --- | --- |
 | **CreateOS Sandbox SDK** | Persistent microVM, isolated Python execution, file transfer, restricted egress, browser automation and idle auto-pause/resume | **Working and verified** |
 | **CreateOS public ingress** | Serves the current app and a separate managed workspace monitor | **Working and verified** |
@@ -83,7 +81,7 @@ Cached execution is labeled as cached execution. It is not presented as a new AI
 
 The simulator is **not a Link authorization or Stripe payment**. Real test commerce requires a separately authorized buyer, a Stripe test secret key, and a `profile_test_` ID. Live seller keys and live profiles are rejected. Public demo mode disables use of the operator's local wallet authorization.
 
-The separate CreateOS hosting environment is still awaiting runtime reconciliation. The **sandbox ingress URL at the top of this README is the verified public demo**.
+The October walkthrough used the sandbox ingress URL above. See [VALIDATION.md](VALIDATION.md) for the separate hosting path and remaining verification.
 
 ## Technology stack
 
@@ -98,17 +96,21 @@ The separate CreateOS hosting environment is still awaiting runtime reconciliati
 | Provider provisioning | Stripe CLI and Stripe Projects plugin |
 | Optional test commerce | Stripe SDK, official Link CLI, `mppx` |
 
-## Run locally
+## Reproduce the local checks
 
-Use **Node.js 24**, npm and Git. The shopping flow requires CreateOS credentials; the app does not substitute a fake successful execution when credentials are missing.
+Use **Node.js 24**, npm, and Git. These commands exercise the local tests and frontend build without provider credentials.
 
 ```bash
 git clone https://github.com/AdvayV/CreateOS-X-Stripe-Hack.git
 cd CreateOS-X-Stripe-Hack
 npm ci
+npm test
+npm run build
 ```
 
-For the project owner, restore provider credentials through the initialized Stripe Projects context:
+## Run the shopping flow locally
+
+The shopping flow requires CreateOS credentials, including when you choose the bundled reference optimizer. If you already have this Stripe Projects environment, restore its provider credentials:
 
 ```bash
 stripe projects status
@@ -120,7 +122,6 @@ For a separate account, initialize your own Stripe project and provision your ow
 Keep application settings in an ignored `.env.app`, using [`.env.example`](.env.example) as a guide. Leave the CLI-managed `.env` under Stripe Projects control.
 
 ```bash
-npm run build
 npm start
 ```
 
@@ -141,11 +142,6 @@ Open **http://localhost:4173**. For development, use `npm run dev`. On Windows, 
 The local server binds to loopback by default. Deployment explicitly binds to `0.0.0.0` on port `4173`. Existing credits fund sandbox usage; the app does not automatically upgrade plans or buy credits.
 
 ## Verification
-
-```bash
-npm test
-npm run build
-```
 
 **Verified on 18 October 2026:** all 29 automated tests passed. The real CreateOS end-to-end flow passed both locally and through public sandbox ingress, including price/stock recovery, approval invalidation, repeated checkout, session isolation and report export. The demonstrated basket passed 16 independent checks. Chromium observed all 108 offers and passed desktop/mobile checks with no page errors or horizontal overflow.
 
